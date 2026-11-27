@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Muestreados de hero.png: fondo casi negro cálido + acento cobrizo */
+  --color-ink: #100d0d;
+  --color-copper: #7b442e;
+  --color-gold: #d4af6a;
+  --color-cream: #f4ede2;
+  --color-muted: #b6a89a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink font-body text-cream antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-medium;
+  }
+
+  ::selection {
+    @apply bg-copper text-cream;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
